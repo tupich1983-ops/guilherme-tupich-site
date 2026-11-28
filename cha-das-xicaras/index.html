@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>4º Chá das Xícaras | Guilherme Tupich</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cafe: #57382e;
+  --rosa: #e6a6b8;
+  --tiffany: #73c9c6;
+  --creme: #faf1e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--cafe);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+header a {
+  color: var(--cafe);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hero {
+  background: linear-gradient(
+    120deg,
+    #f6dce5,
+    #fff3dc,
+    #d5efec
+  );
+  padding: 75px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.hero h1 span { color: #ad6483; }
+
+.hero p {
+  max-width: 690px;
+  margin: 15px auto;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.etiqueta {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  font-weight: 500;
+}
+
+.subtitulo {
+  color: #826b61;
+  margin-bottom: 30px;
+}
+
+.galeria {
+  columns: 4 210px;
+  column-gap: 15px;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 15px;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f2e4d7;
+  cursor: pointer;
+  break-inside: avoid;
+}
+
+.foto img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform .3s;
+}
+
+.foto:hover img { transform: scale(1.04); }
+
+.foto:focus-visible {
+  outline: 3px solid var(--tiffany);
+}
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: none;
+  background: rgba(20,16,15,.96);
+  color: white;
+}
+
+.visualizador {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.visualizador img {
+  max-width: 95%;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.controles {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.controles button {
+  padding: 12px 17px;
+  background: #ffffff25;
+  border: 1px solid #ffffff75;
+  border-radius: 25px;
+  color: white;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  background: #57382e;
+  color: white;
+  padding: 35px 20px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .galeria { columns: 2 140px; }
+  .hero { padding: 50px 20px; }
+  header { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="../index.html">Guilherme Tupich</a>
+  <a href="../index.html">← Voltar ao site</a>
+</header>
+
+<section class="hero">
+  <div class="etiqueta">
+    APROAUT · Memórias de 2026
+  </div>
+
+  <h1>4º Chá das <span>Xícaras</span></h1>
+
+  <p>
+    Há encontros que transbordam a xícara
+    e permanecem na memória.
+  </p>
+
+  <p>
+    Uma celebração de afeto, solidariedade,
+    mulheres inspiradoras e histórias
+    que merecem ser lembradas.
+  </p>
+
+  <p>☕ 🌷 💗</p>
+</section>
+
+<main>
+  <h2>Os momentos que ficam</h2>
+
+  <p class="subtitulo">
+    Explore as fotografias do encontro.
+    Clique em qualquer imagem para ampliá-la.
+  </p>
+
+  <p id="quantidade"></p>
+
+  <div class="galeria" id="galeria"></div>
+</main>
+
+<dialog id="visualizador">
+  <div class="visualizador">
+    <img id="fotoAmpliada"
+      alt="Fotografia ampliada do evento">
+
+    <div class="controles">
+      <button id="anterior">←</button>
+      <span id="contador"></span>
+      <button id="proxima">→</button>
+      <button id="fechar">Fechar ✕</button>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <strong>4º Chá das Xícaras da APROAUT</strong>
+  <p>
+    Uma história de encontros, carinho
+    e solidariedade.
+  </p>
+  <p>Guilherme Tupich · 2026</p>
+</footer>
+
+<script>
+
+// Fotografias da primeira seleção.
+// Outras fotos poderão ser adicionadas depois.
+
+const nomes = [
+  "_JUS8226","_JUS8227","_JUS8228",
+  "_JUS8229","_JUS8230","_JUS8231",
+  "_JUS8232","_JUS8233","_JUS8234",
+  "_JUS8235","_JUS8236","_JUS8237",
+  "_JUS8238","_JUS8239","_JUS8240",
+  "_JUS8241","_JUS8242","_JUS8243",
+  "_JUS8244","_JUS8245","_JUS8246",
+  "_JUS8247","_JUS8248","_JUS8249",
+  "_JUS8250","_JUS8251","_JUS8252",
+  "_JUS8253","_JUS8254","_JUS8255",
+  "_JUS8256","_JUS8257","_JUS8258",
+  "_JUS8259","_JUS8260","_JUS8261",
+  "_JUS8262","_JUS8263","_JUS8264",
+  "_JUS8265","_JUS8269","_JUS8270",
+  "_JUS8271","_JUS8272","_JUS8273",
+  "_JUS8274","_JUS8275","_JUS8277",
+  "_JUS8278","_JUS8298","_JUS8300",
+  "_JUS8354","_JUS8355","_JUS8356",
+  "_JUS8357","_JUS8358","_JUS8359",
+  "_JUS8360","_JUS8361","_JUS8362",
+  "_JUS8363","_JUS8368","_JUS8369",
+  "_JUS8370","_JUS8371","_JUS8372",
+  "_JUS8373","_JUS8376","_JUS8378",
+  "_JUS8379","_JUS8380","_JUS8381",
+  "_JUS8382","_JUS8383","_JUS8384",
+  "_JUS8386","_JUS8387"
+];
+
+// Procura as fotografias em diferentes pastas
+// e aceita JPG, JPEG ou WEBP.
+
+function caminhos(nome) {
+  const pastas = [
+    "fotos/",
+    "../fotos/",
+    "../",
+    ""
+  ];
+
+  const extensoes = [
+    ".jpg", ".jpeg", ".webp",
+    ".JPG", ".JPEG", ".WEBP"
+  ];
+
+  const lista = [];
+
+  for (const pasta of pastas) {
+    for (const ext of extensoes) {
+      lista.push(pasta + nome + ext);
+    }
+  }
+
+  return lista;
+}
+
+function carregarImagem(img, nome) {
+  const opcoes = caminhos(nome);
+  let tentativa = 0;
+
+  img.onerror = function () {
+    tentativa++;
+
+    if (tentativa < opcoes.length) {
+      img.src = opcoes[tentativa];
+    } else {
+      img.alt = "Foto indisponível: " + nome;
+    }
+  };
+
+  img.src = opcoes[0];
+}
+
+const galeria = document.getElementById("galeria");
+const dialogo = document.getElementById("visualizador");
+const ampliada = document.getElementById("fotoAmpliada");
+
+let atual = 0;
+
+nomes.forEach((nome, indice) => {
+  const botao = document.createElement("button");
+  botao.className = "foto";
+  botao.type = "button";
+  botao.setAttribute(
+    "aria-label", "Ampliar fotografia " + (indice + 1)
+  );
+
+  const img = document.createElement("img");
+  img.alt = "Fotografia " + (indice + 1);
+  img.loading = "lazy";
+
+  carregarImagem(img, nome);
+
+  botao.appendChild(img);
+
+  botao.onclick = () => {
+    mostrar(indice);
+    dialogo.showModal();
+  };
+
+  galeria.appendChild(botao);
+});
+
+function mostrar(indice) {
+  atual = (indice + nomes.length) % nomes.length;
+
+  carregarImagem(ampliada, nomes[atual]);
+
+  document.getElementById("contador").textContent =
+    (atual + 1) + " de " + nomes.length;
+}
+
+document.getElementById("anterior").onclick =
+  () => mostrar(atual - 1);
+
+document.getElementById("proxima").onclick =
+  () => mostrar(atual + 1);
+
+document.getElementById("fechar").onclick =
+  () => dialogo.close();
+
+document.addEventListener("keydown", (evento) => {
+  if (!dialogo.open) return;
+
+  if (evento.key === "ArrowRight") {
+    mostrar(atual + 1);
+  }
+
+  if (evento.key === "ArrowLeft") {
+    mostrar(atual - 1);
+  }
+});
+
+document.getElementById("quantidade").textContent =
+  nomes.length + " fotografias · Primeira seleção";
+
+</script>
+
+</body>
+</html>
