@@ -1,392 +1,81 @@
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>4º Chá das Xícaras | Guilherme Tupich</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --cafe: #57382e;
-  --rosa: #e6a6b8;
-  --tiffany: #73c9c6;
-  --creme: #faf1e6;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--creme);
-  color: var(--cafe);
-  font-family: 'DM Sans', sans-serif;
-}
-
-header {
-  padding: 25px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-
-header a {
-  color: var(--cafe);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.hero {
-  background: linear-gradient(
-    120deg,
-    #f6dce5,
-    #fff3dc,
-    #d5efec
-  );
-  padding: 75px 24px;
-  text-align: center;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 7vw, 76px);
-  font-weight: 500;
-  margin: 15px 0;
-}
-
-.hero h1 span { color: #ad6483; }
-
-.hero p {
-  max-width: 690px;
-  margin: 15px auto;
-  line-height: 1.8;
-  font-size: 16px;
-}
-
-.etiqueta {
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 45px 20px;
-}
-
-h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 35px;
-  font-weight: 500;
-}
-
-.subtitulo {
-  color: #826b61;
-  margin-bottom: 30px;
-}
-
-.galeria {
-  columns: 4 210px;
-  column-gap: 15px;
-}
-
-.foto {
-  display: block;
-  width: 100%;
-  padding: 0;
-  margin: 0 0 15px;
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #f2e4d7;
-  cursor: pointer;
-  break-inside: avoid;
-}
-
-.foto img {
-  width: 100%;
-  height: auto;
-  display: block;
-  transition: transform .3s;
-}
-
-.foto:hover img { transform: scale(1.04); }
-
-.foto:focus-visible {
-  outline: 3px solid var(--tiffany);
-}
-
-dialog {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 16px;
-  border: none;
-  background: rgba(20,16,15,.96);
-  color: white;
-}
-
-.visualizador {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-}
-
-.visualizador img {
-  max-width: 95%;
-  max-height: 75vh;
-  object-fit: contain;
-}
-
-.controles {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.controles button {
-  padding: 12px 17px;
-  background: #ffffff25;
-  border: 1px solid #ffffff75;
-  border-radius: 25px;
-  color: white;
-  cursor: pointer;
-}
-
-footer {
-  text-align: center;
-  background: #57382e;
-  color: white;
-  padding: 35px 20px;
-  line-height: 1.8;
-}
-
-@media (max-width: 600px) {
-  .galeria { columns: 2 140px; }
-  .hero { padding: 50px 20px; }
-  header { font-size: 13px; }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <a href="../index.html">Guilherme Tupich</a>
-  <a href="../index.html">← Voltar ao site</a>
-</header>
-
-<section class="hero">
-  <div class="etiqueta">
-    APROAUT · Memórias de 2026
-  </div>
-
-  <h1>4º Chá das <span>Xícaras</span></h1>
-
-  <p>
-    Há encontros que transbordam a xícara
-    e permanecem na memória.
-  </p>
-
-  <p>
-    Uma celebração de afeto, solidariedade,
-    mulheres inspiradoras e histórias
-    que merecem ser lembradas.
-  </p>
-
-  <p>☕ 🌷 💗</p>
-</section>
-
-<main>
-  <h2>Os momentos que ficam</h2>
-
-  <p class="subtitulo">
-    Explore as fotografias do encontro.
-    Clique em qualquer imagem para ampliá-la.
-  </p>
-
-  <p id="quantidade"></p>
-
-  <div class="galeria" id="galeria"></div>
-</main>
-
-<dialog id="visualizador">
-  <div class="visualizador">
-    <img id="fotoAmpliada"
-      alt="Fotografia ampliada do evento">
-
-    <div class="controles">
-      <button id="anterior">←</button>
-      <span id="contador"></span>
-      <button id="proxima">→</button>
-      <button id="fechar">Fechar ✕</button>
-    </div>
-  </div>
-</dialog>
-
-<footer>
-  <strong>4º Chá das Xícaras da APROAUT</strong>
-  <p>
-    Uma história de encontros, carinho
-    e solidariedade.
-  </p>
-  <p>Guilherme Tupich · 2026</p>
-</footer>
-
-<script>
-
-// Fotografias da primeira seleção.
-// Outras fotos poderão ser adicionadas depois.
-
-const nomes = [
-  "_JUS8226","_JUS8227","_JUS8228",
-  "_JUS8229","_JUS8230","_JUS8231",
-  "_JUS8232","_JUS8233","_JUS8234",
-  "_JUS8235","_JUS8236","_JUS8237",
-  "_JUS8238","_JUS8239","_JUS8240",
-  "_JUS8241","_JUS8242","_JUS8243",
-  "_JUS8244","_JUS8245","_JUS8246",
-  "_JUS8247","_JUS8248","_JUS8249",
-  "_JUS8250","_JUS8251","_JUS8252",
-  "_JUS8253","_JUS8254","_JUS8255",
-  "_JUS8256","_JUS8257","_JUS8258",
-  "_JUS8259","_JUS8260","_JUS8261",
-  "_JUS8262","_JUS8263","_JUS8264",
-  "_JUS8265","_JUS8269","_JUS8270",
-  "_JUS8271","_JUS8272","_JUS8273",
-  "_JUS8274","_JUS8275","_JUS8277",
-  "_JUS8278","_JUS8298","_JUS8300",
-  "_JUS8354","_JUS8355","_JUS8356",
-  "_JUS8357","_JUS8358","_JUS8359",
-  "_JUS8360","_JUS8361","_JUS8362",
-  "_JUS8363","_JUS8368","_JUS8369",
-  "_JUS8370","_JUS8371","_JUS8372",
-  "_JUS8373","_JUS8376","_JUS8378",
-  "_JUS8379","_JUS8380","_JUS8381",
-  "_JUS8382","_JUS8383","_JUS8384",
-  "_JUS8386","_JUS8387"
-];
-
-// Procura as fotografias em diferentes pastas
-// e aceita JPG, JPEG ou WEBP.
-
-function caminhos(nome) {
-  const pastas = [
-    "fotos/",
-    "../fotos/",
-    "../",
-    ""
-  ];
-
-  const extensoes = [
-    ".jpg", ".jpeg", ".webp",
-    ".JPG", ".JPEG", ".WEBP"
-  ];
-
-  const lista = [];
-
-  for (const pasta of pastas) {
-    for (const ext of extensoes) {
-      lista.push(pasta + nome + ext);
-    }
-  }
-
-  return lista;
-}
-
-function carregarImagem(img, nome) {
-  const opcoes = caminhos(nome);
-  let tentativa = 0;
-
-  img.onerror = function () {
-    tentativa++;
-
-    if (tentativa < opcoes.length) {
-      img.src = opcoes[tentativa];
-    } else {
-      img.alt = "Foto indisponível: " + nome;
-    }
-  };
-
-  img.src = opcoes[0];
-}
-
-const galeria = document.getElementById("galeria");
-const dialogo = document.getElementById("visualizador");
-const ampliada = document.getElementById("fotoAmpliada");
-
-let atual = 0;
-
-nomes.forEach((nome, indice) => {
-  const botao = document.createElement("button");
-  botao.className = "foto";
-  botao.type = "button";
-  botao.setAttribute(
-    "aria-label", "Ampliar fotografia " + (indice + 1)
-  );
-
-  const img = document.createElement("img");
-  img.alt = "Fotografia " + (indice + 1);
-  img.loading = "lazy";
-
-  carregarImagem(img, nome);
-
-  botao.appendChild(img);
-
-  botao.onclick = () => {
-    mostrar(indice);
-    dialogo.showModal();
-  };
-
-  galeria.appendChild(botao);
-});
-
-function mostrar(indice) {
-  atual = (indice + nomes.length) % nomes.length;
-
-  carregarImagem(ampliada, nomes[atual]);
-
-  document.getElementById("contador").textContent =
-    (atual + 1) + " de " + nomes.length;
-}
-
-document.getElementById("anterior").onclick =
-  () => mostrar(atual - 1);
-
-document.getElementById("proxima").onclick =
-  () => mostrar(atual + 1);
-
-document.getElementById("fechar").onclick =
-  () => dialogo.close();
-
-document.addEventListener("keydown", (evento) => {
-  if (!dialogo.open) return;
-
-  if (evento.key === "ArrowRight") {
-    mostrar(atual + 1);
-  }
-
-  if (evento.key === "ArrowLeft") {
-    mostrar(atual - 1);
-  }
-});
-
-document.getElementById("quantidade").textContent =
-  nomes.length + " fotografias · Primeira seleção";
-
-</script>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>4º Chá das Xícaras · Galeria de Memórias | Guilherme Tupich</title><meta name="description" content="Registros afetivos do 4º Chá das Xícaras da APROAUT, em 2026."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--brown:#57382e;--sand:#faf1e6;--rose:#e6a6b8;--aqua:#73c9c6;--cream:#fffaf5}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--brown);font-family:'DM Sans',sans-serif}a{color:inherit}.wrap{width:min(1150px,calc(100% - 40px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:20px}.logo{font-family:'Playfair Display',serif;font-size:21px;text-decoration:none;font-weight:600}.back{text-decoration:none;border:1px solid #caaea0;border-radius:100px;padding:10px 17px;font-size:13px;font-weight:600}.hero{padding:62px 0 56px;background:linear-gradient(118deg,#f6e0db,#f9eedc 56%,#d7edeb);overflow:hidden}.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(40px,7vw,78px);line-height:1.06;max-width:760px;margin:18px 0}.hero h1 span{color:#ae6683}.hero p{max-width:680px;font-size:17px;line-height:1.8;margin:20px 0}.hero .numbers{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.pill{background:#fff9;border:1px solid #ffffffa0;padding:11px 17px;border-radius:100px;font-size:13px}.intro{padding:46px 0 20px;display:flex;justify-content:space-between;align-items:end;gap:20px}.intro h2{font-family:'Playfair Display',serif;font-size:34px;margin:0 0 10px}.intro p{margin:0;color:#786056;line-height:1.65}.count{white-space:nowrap;font-size:13px;color:#80675c}.grid{columns:4 210px;column-gap:15px;padding:15px 0 65px}.photo{width:100%;margin:0 0 15px;padding:0;display:block;break-inside:avoid;border:0;background:#f6e5d8;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;box-shadow:0 4px 14px #50372d12}.photo img{width:100%;height:auto;display:block;transition:transform .35s ease}.photo:hover img{transform:scale(1.035)}.photo:focus-visible{outline:3px solid #357f7b;outline-offset:3px}.foot{border-top:1px solid #dbcbbf;padding:35px 0 45px;text-align:center;font-size:13px;color:#786056}.foot p{margin:6px auto;max-width:720px;line-height:1.7}dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#1c1714f4;color:#fff;padding:20px;margin:0}dialog::backdrop{background:#1c1714f4}.viewer{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.viewer img{display:block;max-height:calc(100vh - 120px);max-width:calc(100vw - 65px);object-fit:contain;border-radius:5px}.viewtools{position:absolute;top:15px;right:15px;display:flex;gap:9px;align-items:center;z-index:2}.lightbtn{color:#fff;background:#ffffff20;border:1px solid #ffffff66;border-radius:30px;padding:11px 15px;font:600 14px 'DM Sans',sans-serif;cursor:pointer}.navtools{display:flex;align-items:center;gap:15px}.counter{font-size:13px}.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.skip:focus{width:auto;height:auto;clip:auto;background:white;color:#000;top:8px;left:8px;z-index:3;padding:10px}@media(max-width:600px){.top{padding:15px 0}.logo{font-size:17px}.back{font-size:11px;padding:9px}.hero{padding:43px 0}.hero p{font-size:15px}.grid{columns:2 145px;column-gap:9px}.photo{margin-bottom:9px;border-radius:8px}.intro{align-items:start;flex-direction:column}.intro h2{font-size:29px}.viewer img{max-width:calc(100vw - 24px)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><a class="skip" href="#fotos">Ir para as fotografias</a><header class="wrap top"><a class="logo" href="../index.html">Guilherme Tupich</a><a class="back" href="../index.html">← Voltar ao site</a></header><section class="hero"><div class="wrap"><div class="eyebrow">APROAUT · Memórias de 2026</div><h1>4º Chá das <span>Xícaras</span></h1><p>Há encontros que transbordam a xícara e permanecem na memória. Uma celebração de afeto, solidariedade, mulheres inspiradoras e histórias que merecem ser lembradas.</p><div class="numbers"><span class="pill">☕ Encontros que acolhem</span><span class="pill">🌷 Solidariedade em cada gesto</span><span class="pill">📷 Nossa galeria de memórias</span></div></div></section><main class="wrap"><section class="intro" id="fotos"><div><h2>Os momentos que ficam</h2><p>Explore as fotografias do encontro. Clique em qualquer imagem para ampliá-la.</p></div><div class="count">77 fotografias · primeira seleção</div></section><div class="grid" id="gallery"><button class="photo" type="button" data-i="0" aria-label="Ampliar fotografia 1"><img src="../_JUS8226.webp" alt="Fotografia 1 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="1" aria-label="Ampliar fotografia 2"><img src="../_JUS8227.webp" alt="Fotografia 2 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="2" aria-label="Ampliar fotografia 3"><img src="../_JUS8228.webp" alt="Fotografia 3 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="3" aria-label="Ampliar fotografia 4"><img src="../_JUS8229.webp" alt="Fotografia 4 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="4" aria-label="Ampliar fotografia 5"><img src="../_JUS8230.webp" alt="Fotografia 5 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="5" aria-label="Ampliar fotografia 6"><img src="../_JUS8231.webp" alt="Fotografia 6 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="6" aria-label="Ampliar fotografia 7"><img src="../_JUS8232.webp" alt="Fotografia 7 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="7" aria-label="Ampliar fotografia 8"><img src="../_JUS8233.webp" alt="Fotografia 8 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="8" aria-label="Ampliar fotografia 9"><img src="../_JUS8234.webp" alt="Fotografia 9 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="9" aria-label="Ampliar fotografia 10"><img src="../_JUS8235.webp" alt="Fotografia 10 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="10" aria-label="Ampliar fotografia 11"><img src="../_JUS8236.webp" alt="Fotografia 11 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="11" aria-label="Ampliar fotografia 12"><img src="../_JUS8237.webp" alt="Fotografia 12 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="12" aria-label="Ampliar fotografia 13"><img src="../_JUS8238.webp" alt="Fotografia 13 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="13" aria-label="Ampliar fotografia 14"><img src="../_JUS8239.webp" alt="Fotografia 14 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="14" aria-label="Ampliar fotografia 15"><img src="../_JUS8240.webp" alt="Fotografia 15 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="15" aria-label="Ampliar fotografia 16"><img src="../_JUS8241.webp" alt="Fotografia 16 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="16" aria-label="Ampliar fotografia 17"><img src="../_JUS8242.webp" alt="Fotografia 17 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="17" aria-label="Ampliar fotografia 18"><img src="../_JUS8243.webp" alt="Fotografia 18 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="18" aria-label="Ampliar fotografia 19"><img src="../_JUS8244.webp" alt="Fotografia 19 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="19" aria-label="Ampliar fotografia 20"><img src="../_JUS8245.webp" alt="Fotografia 20 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="20" aria-label="Ampliar fotografia 21"><img src="../_JUS8246.webp" alt="Fotografia 21 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="21" aria-label="Ampliar fotografia 22"><img src="../_JUS8247.webp" alt="Fotografia 22 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="22" aria-label="Ampliar fotografia 23"><img src="../_JUS8248.webp" alt="Fotografia 23 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="23" aria-label="Ampliar fotografia 24"><img src="../_JUS8249.webp" alt="Fotografia 24 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="24" aria-label="Ampliar fotografia 25"><img src="../_JUS8250.webp" alt="Fotografia 25 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="25" aria-label="Ampliar fotografia 26"><img src="../_JUS8251.webp" alt="Fotografia 26 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="26" aria-label="Ampliar fotografia 27"><img src="../_JUS8252.webp" alt="Fotografia 27 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="27" aria-label="Ampliar fotografia 28"><img src="../_JUS8253.webp" alt="Fotografia 28 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="28" aria-label="Ampliar fotografia 29"><img src="../_JUS8254.webp" alt="Fotografia 29 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="29" aria-label="Ampliar fotografia 30"><img src="../_JUS8255.webp" alt="Fotografia 30 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="30" aria-label="Ampliar fotografia 31"><img src="../_JUS8256.webp" alt="Fotografia 31 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="31" aria-label="Ampliar fotografia 32"><img src="../_JUS8257.webp" alt="Fotografia 32 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="32" aria-label="Ampliar fotografia 33"><img src="../_JUS8258.webp" alt="Fotografia 33 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="33" aria-label="Ampliar fotografia 34"><img src="../_JUS8259.webp" alt="Fotografia 34 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="34" aria-label="Ampliar fotografia 35"><img src="../_JUS8260.webp" alt="Fotografia 35 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="35" aria-label="Ampliar fotografia 36"><img src="../_JUS8261.webp" alt="Fotografia 36 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="36" aria-label="Ampliar fotografia 37"><img src="../_JUS8262.webp" alt="Fotografia 37 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="37" aria-label="Ampliar fotografia 38"><img src="../_JUS8263.webp" alt="Fotografia 38 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="38" aria-label="Ampliar fotografia 39"><img src="../_JUS8264.webp" alt="Fotografia 39 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="39" aria-label="Ampliar fotografia 40"><img src="../_JUS8265.webp" alt="Fotografia 40 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="40" aria-label="Ampliar fotografia 41"><img src="../_JUS8269.webp" alt="Fotografia 41 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="41" aria-label="Ampliar fotografia 42"><img src="../_JUS8270.webp" alt="Fotografia 42 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="42" aria-label="Ampliar fotografia 43"><img src="../_JUS8271.webp" alt="Fotografia 43 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="43" aria-label="Ampliar fotografia 44"><img src="../_JUS8272.webp" alt="Fotografia 44 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="44" aria-label="Ampliar fotografia 45"><img src="../_JUS8273.webp" alt="Fotografia 45 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="45" aria-label="Ampliar fotografia 46"><img src="../_JUS8274.webp" alt="Fotografia 46 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="46" aria-label="Ampliar fotografia 47"><img src="../_JUS8275.webp" alt="Fotografia 47 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="47" aria-label="Ampliar fotografia 48"><img src="../_JUS8277.webp" alt="Fotografia 48 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="48" aria-label="Ampliar fotografia 49"><img src="../_JUS8278.webp" alt="Fotografia 49 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="49" aria-label="Ampliar fotografia 50"><img src="../_JUS8298.webp" alt="Fotografia 50 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="50" aria-label="Ampliar fotografia 51"><img src="../_JUS8300.webp" alt="Fotografia 51 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="51" aria-label="Ampliar fotografia 52"><img src="../_JUS8354.webp" alt="Fotografia 52 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="52" aria-label="Ampliar fotografia 53"><img src="../_JUS8355.webp" alt="Fotografia 53 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="53" aria-label="Ampliar fotografia 54"><img src="../_JUS8356.webp" alt="Fotografia 54 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="54" aria-label="Ampliar fotografia 55"><img src="../_JUS8357.webp" alt="Fotografia 55 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="55" aria-label="Ampliar fotografia 56"><img src="../_JUS8358.webp" alt="Fotografia 56 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="56" aria-label="Ampliar fotografia 57"><img src="../_JUS8359.webp" alt="Fotografia 57 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="57" aria-label="Ampliar fotografia 58"><img src="../_JUS8360.webp" alt="Fotografia 58 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="58" aria-label="Ampliar fotografia 59"><img src="../_JUS8361.webp" alt="Fotografia 59 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="59" aria-label="Ampliar fotografia 60"><img src="../_JUS8362.webp" alt="Fotografia 60 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="60" aria-label="Ampliar fotografia 61"><img src="../_JUS8363.webp" alt="Fotografia 61 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="61" aria-label="Ampliar fotografia 62"><img src="../_JUS8368.webp" alt="Fotografia 62 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="62" aria-label="Ampliar fotografia 63"><img src="../_JUS8369.webp" alt="Fotografia 63 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="63" aria-label="Ampliar fotografia 64"><img src="../_JUS8370.webp" alt="Fotografia 64 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="64" aria-label="Ampliar fotografia 65"><img src="../_JUS8371.webp" alt="Fotografia 65 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="65" aria-label="Ampliar fotografia 66"><img src="../_JUS8372.webp" alt="Fotografia 66 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="66" aria-label="Ampliar fotografia 67"><img src="../_JUS8373.webp" alt="Fotografia 67 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="67" aria-label="Ampliar fotografia 68"><img src="../_JUS8376.webp" alt="Fotografia 68 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="68" aria-label="Ampliar fotografia 69"><img src="../_JUS8378.webp" alt="Fotografia 69 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="69" aria-label="Ampliar fotografia 70"><img src="../_JUS8379.webp" alt="Fotografia 70 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="70" aria-label="Ampliar fotografia 71"><img src="../_JUS8380.webp" alt="Fotografia 71 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="71" aria-label="Ampliar fotografia 72"><img src="../_JUS8381.webp" alt="Fotografia 72 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="72" aria-label="Ampliar fotografia 73"><img src="../_JUS8382.webp" alt="Fotografia 73 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="73" aria-label="Ampliar fotografia 74"><img src="../_JUS8383.webp" alt="Fotografia 74 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="74" aria-label="Ampliar fotografia 75"><img src="../_JUS8384.webp" alt="Fotografia 75 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1066" height="1600"></button>
+<button class="photo" type="button" data-i="75" aria-label="Ampliar fotografia 76"><img src="../_JUS8386.webp" alt="Fotografia 76 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button>
+<button class="photo" type="button" data-i="76" aria-label="Ampliar fotografia 77"><img src="../_JUS8387.webp" alt="Fotografia 77 do 4º Chá das Xícaras da APROAUT" loading="lazy" decoding="async" width="1600" height="1066"></button></div></main><footer class="foot"><div class="wrap"><p><strong>4º Chá das Xícaras da APROAUT · 2026</strong></p><p>Galeria em construção: novas fotografias poderão ser incorporadas a esta página.</p><p>Guilherme Tupich · Corpo, Arte & Ciência</p></div></footer><dialog id="lightbox" aria-label="Visualização ampliada da fotografia"><div class="viewtools"><button class="lightbtn" id="close" type="button">✕ Fechar</button></div><div class="viewer"><img id="big" alt="Fotografia ampliada do evento"><div class="navtools"><button class="lightbtn" id="prev" type="button" aria-label="Fotografia anterior">← Anterior</button><span class="counter" id="counter"></span><button class="lightbtn" id="next" type="button" aria-label="Próxima fotografia">Próxima →</button></div></div></dialog><script>
+const files=["_JUS8226.webp", "_JUS8227.webp", "_JUS8228.webp", "_JUS8229.webp", "_JUS8230.webp", "_JUS8231.webp", "_JUS8232.webp", "_JUS8233.webp", "_JUS8234.webp", "_JUS8235.webp", "_JUS8236.webp", "_JUS8237.webp", "_JUS8238.webp", "_JUS8239.webp", "_JUS8240.webp", "_JUS8241.webp", "_JUS8242.webp", "_JUS8243.webp", "_JUS8244.webp", "_JUS8245.webp", "_JUS8246.webp", "_JUS8247.webp", "_JUS8248.webp", "_JUS8249.webp", "_JUS8250.webp", "_JUS8251.webp", "_JUS8252.webp", "_JUS8253.webp", "_JUS8254.webp", "_JUS8255.webp", "_JUS8256.webp", "_JUS8257.webp", "_JUS8258.webp", "_JUS8259.webp", "_JUS8260.webp", "_JUS8261.webp", "_JUS8262.webp", "_JUS8263.webp", "_JUS8264.webp", "_JUS8265.webp", "_JUS8269.webp", "_JUS8270.webp", "_JUS8271.webp", "_JUS8272.webp", "_JUS8273.webp", "_JUS8274.webp", "_JUS8275.webp", "_JUS8277.webp", "_JUS8278.webp", "_JUS8298.webp", "_JUS8300.webp", "_JUS8354.webp", "_JUS8355.webp", "_JUS8356.webp", "_JUS8357.webp", "_JUS8358.webp", "_JUS8359.webp", "_JUS8360.webp", "_JUS8361.webp", "_JUS8362.webp", "_JUS8363.webp", "_JUS8368.webp", "_JUS8369.webp", "_JUS8370.webp", "_JUS8371.webp", "_JUS8372.webp", "_JUS8373.webp", "_JUS8376.webp", "_JUS8378.webp", "_JUS8379.webp", "_JUS8380.webp", "_JUS8381.webp", "_JUS8382.webp", "_JUS8383.webp", "_JUS8384.webp", "_JUS8386.webp", "_JUS8387.webp"];const dlg=document.getElementById('lightbox'),big=document.getElementById('big'),counter=document.getElementById('counter');let current=0;function show(i){current=(i+files.length)%files.length;big.src='../'+files[current];big.alt='Fotografia '+(current+1)+' do 4º Chá das Xícaras';counter.textContent=(current+1)+' de '+files.length;}document.querySelectorAll('.photo').forEach(b=>b.addEventListener('click',()=>{show(Number(b.dataset.i));dlg.showModal()}));document.getElementById('close').onclick=()=>dlg.close();document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current+1);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)});
+</script></body></html>
