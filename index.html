@@ -49,6 +49,25 @@
 .project-illustrated a,.project-illustrated>div:last-child{margin-top:auto}
 @media(max-width:650px){.project-visual-cafe img{width:145px;height:145px}.project-illustrated .project-visual{min-height:130px}}
 .cha-logo{overflow:hidden;padding:3px}.cha-logo img{max-width:100%;max-height:100%}
+
+/* Paleta pastel do menu principal */
+.nav .links{gap:9px 12px}
+.nav .links>a{padding:9px 13px;border:1px solid var(--pill-border,#d7c6b7);border-radius:40px;background:var(--pill-bg,#f2e4d7);color:#45352f;line-height:1.35;max-width:100%;transition:filter .2s ease,color .2s ease}
+.nav .links>a[href="trajetoria.html"]{--pill-bg:#f5e1d2;--pill-border:#dcb5a1}
+.nav .links>a[href="danca.html"]{--pill-bg:#eae1f5;--pill-border:#c8b4dc}
+.nav .links>a[href="#sobre"]{--pill-bg:#e3edda;--pill-border:#b7cba7}
+.nav .links>a[href="#atuacao"]{--pill-bg:#e2eef6;--pill-border:#b1cbdc}
+.nav .links>a[href="#projetos"]{--pill-bg:#f7ebcb;--pill-border:#ddc695}
+.nav .links>a.advento-link{--pill-bg:#f9e5e1;--pill-border:#e6a6b8}
+.nav .links>a.mmv-nav-link{--pill-bg:#d8f0ed;--pill-border:#a3d5cf}
+.nav .links>a[href="enquanto-o-cafe-passa.html"]{--pill-bg:#f2e6d5;--pill-border:#d6bc9e}
+.nav .links>a[href="cha-das-xicaras/"]{--pill-bg:#f1e4eb;--pill-border:#d7b5ca}
+.nav .links>a[href="#contato"]:not(.nav-cta){--pill-bg:#dcecf8;--pill-border:#b1ccdf}
+.nav .links>a.nav-cta{--pill-bg:#dce9d9;--pill-border:#a9c3a4}
+.nav .links>a:hover{filter:saturate(1.2) brightness(.97);color:#45352f}
+.nav .links>a:focus-visible{outline:2px solid var(--coffee);outline-offset:3px}
+@media(max-width:650px){.nav .links{gap:8px 9px}.nav .links>a{padding:8px 12px}}
+
 </style>
 </head>
 <body>
