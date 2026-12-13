@@ -85,4 +85,22 @@
 <section class="contact" id="contato"><div class="wrap"><div class="eyebrow">Vamos construir conexões?</div><h2>Boas conversas também movimentam o mundo.</h2><p>Para conversar sobre Terapia Ocupacional, psicoterapia corporal, dança, educação, pesquisas, projetos e parcerias, entre em contato comigo.</p><div class="actions" style="justify-content:center;gap:14px;margin:28px auto 0"><a class="btn" href="mailto:tupich1983@gmail.com" id="contactButton" aria-label="Enviar e-mail para Guilherme Tupich">✉️ Enviar e-mail</a><a class="btn" href="https://wa.me/5542999510949" target="_blank" rel="noopener noreferrer" aria-label="Conversar com Guilherme Tupich pelo WhatsApp">💬 Conversar pelo WhatsApp ↗</a></div><p style="margin-top:20px;font-size:13px"><a href="mailto:tupich1983@gmail.com" style="text-decoration:underline;text-underline-offset:3px">tupich1983@gmail.com</a> · WhatsApp: (42) 99951-0949</p></div></section>
 </main><footer class="footer"><div class="wrap footer-inner"><span>© <span id="year"></span> Guilherme Tupich · Corpo, Arte &amp; Ciência</span><span>Feito com sensibilidade, movimento e uma boa xícara de café.</span></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('contactButton').addEventListener('click',function(e){e.preventDefault();alert('O canal de contato será adicionado em breve.');});</script>
+<script>
+/* Atalho do aplicativo O Corpo Explica — versão demonstrativa 0.4. */
+(function(){
+ const url='o-corpo-explica/',logo=url+'logo.png';
+ const nav=document.querySelector('nav.links');
+ if(nav&&!nav.querySelector('a[href="'+url+'"]')){
+   const link=document.createElement('a');link.href=url;link.className='advento-link';link.style.cssText='display:inline-flex;align-items:center;gap:6px;background:#e1efeb;border-color:#80b8af;white-space:nowrap';link.setAttribute('aria-label','Abrir aplicativo O Corpo Explica');
+   link.innerHTML='<img src="'+logo+'" width="24" height="24" alt="" style="border-radius:50%;object-fit:contain"> O Corpo Explica';
+   const cafe=nav.querySelector('a[href="enquanto-o-cafe-passa.html"]');if(cafe)cafe.after(link);else nav.append(link);
+ }
+ const projetos=document.querySelector('#projetos .projects');
+ if(projetos&&!projetos.querySelector('[data-corpo-explica]')){
+   const card=document.createElement('article');card.className='project advento-feature';card.dataset.corpoExplica='';card.style.background='linear-gradient(115deg,#f7e4e9,#fbf0e3 58%,#dbeee8)';card.setAttribute('aria-label','Aplicativo O Corpo Explica');
+   card.innerHTML='<a class="advento-symbol" href="'+url+'" aria-label="Abrir O Corpo Explica" style="border-radius:50%;overflow:hidden;background:#fff;padding:0"><img src="'+logo+'" alt="Logotipo O Corpo Explica" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;display:block;border-radius:50%"></a><div><small>Psicologia corporal · Tecnologia e autoconhecimento</small><h3>O Corpo Explica</h3><p>Uma jornada de volta para si: mapa corporal, diário emocional, práticas e conteúdos educativos para a jornada pessoal e profissional.</p></div><a class="advento-button" href="'+url+'" style="background:#087e86;color:#fff" aria-label="Abrir aplicativo O Corpo Explica">Abrir aplicativo</a>';
+   projetos.prepend(card);
+ }
+})();
+</script>
 </body></html>
